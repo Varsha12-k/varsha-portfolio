@@ -1,153 +1,387 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Varsha K | Software Developer</title>
+<title>Varsha K | Developer Portfolio</title>
+<meta name="description" content="Varsha K - Aspiring Website Developer and AI Automation Specialist. Explore my technical skills and projects.">
+
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+:root {
+ --bg:#091311;
+ --panel:#10201b;
+ --green:#55d6a2;
+ --gold:#e8c78b;
+ --white:#f3f7f5;
+ --muted:#a8b9b0;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background:#f5f7fb;
-  color:#243047;
-  line-height:1.7;
+ font-family:Arial, sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ line-height:1.7;
 }
-header {
-  background:#14213d;
-  color:white;
-  padding:22px 8%;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
+
+a {text-decoration:none;color:inherit}
+
+nav {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:22px 9%;
+ position:sticky;
+ top:0;
+ background:#091311ee;
+ backdrop-filter:blur(12px);
+ z-index:10;
+ border-bottom:1px solid #263a32;
 }
-header a { color:white; text-decoration:none; margin-left:18px; }
+
+.logo {font-size:23px;font-weight:bold}
+.logo span {color:var(--green)}
+
+.navlinks {display:flex;gap:25px;font-size:14px}
+.navlinks a:hover {color:var(--green)}
+
 .hero {
-  text-align:center;
-  padding:85px 20px;
-  background:#e8efff;
+ min-height:570px;
+ padding:105px 10% 90px;
+ display:flex;
+ align-items:center;
+ background:radial-gradient(ellipse at 85% 30%,#174435 0%,transparent 45%);
 }
-.hero h1 { font-size:42px; color:#14213d; }
-.hero p { margin:12px auto; max-width:650px; }
+
+.hero-content {max-width:800px}
+
+.tag {
+ color:var(--green);
+ letter-spacing:2px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.hero h1 {
+ font-size:clamp(42px,7vw,76px);
+ line-height:1.12;
+ margin:22px 0;
+}
+
+.hero h1 span {color:var(--green)}
+
+.hero h3 {
+ color:var(--gold);
+ font-size:21px;
+ font-weight:normal;
+}
+
+.hero p {
+ color:var(--muted);
+ max-width:650px;
+ margin:22px 0;
+}
+
 .btn {
-  display:inline-block;
-  background:#2457c5;
-  color:white;
-  padding:11px 22px;
-  border-radius:6px;
-  text-decoration:none;
-  margin:12px 5px;
+ display:inline-block;
+ padding:12px 23px;
+ border-radius:5px;
+ margin:8px 8px 0 0;
+ font-weight:bold;
+ font-size:14px;
+ transition:.3s;
 }
-section { padding:55px 9%; }
-h2 { color:#14213d; margin-bottom:20px; }
-.skills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
+
+.primary {background:var(--green);color:#092018}
+.secondary {border:1px solid #61756a;color:var(--white)}
+.btn:hover {transform:translateY(-3px);opacity:.85}
+
+section {padding:80px 10%}
+
+.section-label {
+ color:var(--green);
+ font-size:12px;
+ letter-spacing:2px;
+ font-weight:bold;
 }
-.skills span {
-  background:#dce7ff;
-  padding:9px 17px;
-  border-radius:20px;
+
+.section-title {
+ font-size:32px;
+ margin:10px 0 30px;
 }
-.projects {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:20px;
+
+.about-text {color:var(--muted);max-width:850px}
+
+.stats {
+ display:flex;
+ flex-wrap:wrap;
+ gap:40px;
+ margin-top:35px;
 }
-.card {
-  background:white;
-  padding:22px;
-  border-radius:10px;
-  box-shadow:0 3px 12px #00000012;
+
+.stat strong {display:block;color:var(--gold);font-size:24px}
+.stat small {color:var(--muted)}
+
+.skills-grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:16px;
 }
-.card h3 { color:#2457c5; margin-bottom:10px; }
-.card a { color:#2457c5; }
+
+.skill-card,.project,.ai-card {
+ background:var(--panel);
+ border:1px solid #263b32;
+ border-radius:10px;
+ padding:24px;
+ transition:.3s;
+}
+
+.skill-card:hover,.project:hover,.ai-card:hover {
+ border-color:var(--green);
+ transform:translateY(-4px);
+}
+
+.skill-card h3 {color:var(--green);margin-bottom:8px}
+.skill-card p,.project p,.ai-card p {color:var(--muted);font-size:14px}
+
+.project-grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:20px;
+}
+
+.project-number {color:var(--gold);font-size:13px}
+.project h3 {margin:12px 0;color:var(--green)}
+.project .tech {margin:15px 0;color:var(--gold);font-size:12px}
+.project a {color:var(--green);font-size:14px;font-weight:bold}
+
+.ai-section {
+ background:linear-gradient(120deg,#10231c,#10201b);
+ border-top:1px solid #294638;
+ border-bottom:1px solid #294638;
+}
+
+.ai-card {max-width:850px}
+.ai-card h3 {color:var(--green);margin-bottom:12px}
+
+.education {
+ border-left:2px solid var(--green);
+ padding-left:24px;
+}
+.education h3 {color:var(--gold)}
+.education p {color:var(--muted)}
+
+.contact-box {
+ background:var(--panel);
+ border:1px solid #294638;
+ padding:35px;
+ border-radius:10px;
+ max-width:700px;
+}
+.contact-box p {color:var(--muted);margin:10px 0}
+.contact-box a {color:var(--green)}
+
 footer {
-  background:#14213d;
-  color:white;
-  text-align:center;
-  padding:25px;
+ text-align:center;
+ padding:30px;
+ color:var(--muted);
+ border-top:1px solid #263a32;
+ font-size:13px;
+}
+
+@media(max-width:650px) {
+ nav {padding:18px 5%;flex-direction:column;gap:12px}
+ .navlinks {gap:13px;flex-wrap:wrap;justify-content:center}
+ .hero {padding:75px 7%}
+ section {padding:60px 7%}
+ .section-title {font-size:27px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-  <h3>Varsha K</h3>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<nav>
+ <div class="logo">Varsha<span>.</span></div>
+ <div class="navlinks">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#ai">AI & Automation</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<main>
 
 <div class="hero">
-  <h1>Hello, I'm Varsha K</h1>
-  <h3>Aspiring Software Developer</h3>
-  <p>Information Science Engineering graduate interested in software development, web technologies, Machine Learning and AI.</p>
-  <a class="btn" href="#projects">View My Projects</a>
+ <div class="hero-content">
+  <div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+  <h1>Hi, I'm <span>Varsha K.</span></h1>
+
+  <h3>Aspiring Website Developer | AI & Technology Enthusiast</h3>
+
+  <p>
+   Information Science and Engineering graduate with a foundation in
+   Java, Python, SQL and web technologies. I enjoy building practical
+   applications and exploring how AI can make everyday business
+   processes smarter and more efficient.
+  </p>
+
+  <a href="#projects" class="btn primary">Explore My Projects ↗</a>
+  <a href="https://github.com/Varsha12-k" target="_blank"
+     class="btn secondary">GitHub Profile ↗</a>
+ </div>
 </div>
 
 <section id="about">
-  <h2>About Me</h2>
-  <p>I am a Computer Science and Information Technology graduate with a Bachelor of Engineering in Information Science and Engineering from East Point College of Engineering, with a CGPA of 8.7. I enjoy learning new technologies and building practical applications. I am looking for opportunities to improve my technical skills and contribute to real-world projects.</p>
+ <div class="section-label">01 / INTRODUCTION</div>
+ <h2 class="section-title">About Me</h2>
+
+ <p class="about-text">
+  I am a Bachelor of Engineering graduate in Information Science
+  and Engineering from East Point College of Engineering, with a
+  CGPA of 8.7. I have worked on academic projects involving
+  Machine Learning, Python, Flask and Java-based web development.
+  I am interested in website development, backend technologies
+  and AI-powered automation. I am eager to learn new tools,
+  solve practical problems and contribute to real-world projects.
+ </p>
+
+ <div class="stats">
+  <div class="stat"><strong>8.7</strong><small>Academic CGPA</small></div>
+  <div class="stat"><strong>03</strong><small>Featured Projects</small></div>
+  <div class="stat"><strong>2026</strong><small>Graduation Year</small></div>
+ </div>
 </section>
 
 <section id="skills">
-  <h2>Technical Skills</h2>
-  <div class="skills">
-    <span>Java</span>
-    <span>Python</span>
-    <span>SQL</span>
-    <span>MySQL</span>
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>Spring Boot</span>
-    <span>Flask</span>
-    <span>Machine Learning</span>
-    <span>Git & GitHub</span>
+ <div class="section-label">02 / MY EXPERTISE</div>
+ <h2 class="section-title">Technical Skills</h2>
+
+ <div class="skills-grid">
+  <div class="skill-card">
+   <h3>Programming</h3>
+   <p>Java, Python, Object-Oriented Programming</p>
   </div>
+  <div class="skill-card">
+   <h3>Web Development</h3>
+   <p>HTML, CSS, Flask, Spring Boot, REST APIs</p>
+  </div>
+  <div class="skill-card">
+   <h3>Database</h3>
+   <p>SQL, MySQL, SQLite</p>
+  </div>
+  <div class="skill-card">
+   <h3>Machine Learning</h3>
+   <p>Random Forest, SVM, XGBoost, ANN</p>
+  </div>
+  <div class="skill-card">
+   <h3>Developer Tools</h3>
+   <p>Git, GitHub, VS Code, Eclipse, Jupyter</p>
+  </div>
+  <div class="skill-card">
+   <h3>AI & Automation</h3>
+   <p>AI tool exploration, coding assistance and interest in workflow automation</p>
+  </div>
+ </div>
 </section>
 
 <section id="projects">
-  <h2>My Projects</h2>
-  <div class="projects">
+ <div class="section-label">03 / MY WORK</div>
+ <h2 class="section-title">Featured Projects</h2>
 
-    <div class="card">
-      <h3>Autism Spectrum Disorder Detection</h3>
-      <p>Machine Learning application using Python, Flask and SQLite. Explored Random Forest, SVM, XGBoost and ANN algorithms.</p>
-      <p><b>Technologies:</b> Python, Flask, SQLite, Machine Learning</p>
-      <a href="PASTE_AUTISM_PROJECT_LINK" target="_blank">View Project</a>
-    </div>
+ <div class="project-grid">
 
-    <div class="card">
-      <h3>Predictive Maintenance</h3>
-      <p>Machine Learning application developed to predict potential machine failures using data.</p>
-      <p><b>Technologies:</b> Python, Flask, Random Forest</p>
-      <a href="PASTE_PREDICTIVE_PROJECT_LINK" target="_blank">View Project</a>
-    </div>
-
-    <div class="card">
-      <h3>LifeLine 360</h3>
-      <p>Web application developed using Java, Spring Boot and MySQL with backend development and database integration.</p>
-      <p><b>Technologies:</b> Java, Spring Boot, MySQL</p>
-      <a href="PASTE_LIFELINE_PROJECT_LINK" target="_blank">View Project</a>
-    </div>
-
+  <div class="project">
+   <div class="project-number">PROJECT 01</div>
+   <h3>Autism Spectrum Disorder Detection</h3>
+   <p>
+    A Machine Learning-based application for analysing data
+    and predicting Autism Spectrum Disorder outcomes.
+    Explored multiple classification algorithms.
+   </p>
+   <div class="tech">Python · Flask · SQLite · ML</div>
+   <a href="PASTE_AUTISM_PROJECT_LINK" target="_blank">View on GitHub ↗</a>
   </div>
+
+  <div class="project">
+   <div class="project-number">PROJECT 02</div>
+   <h3>Predictive Maintenance</h3>
+   <p>
+    A predictive maintenance application using Machine
+    Learning techniques to identify potential machine
+    failures from data.
+   </p>
+   <div class="tech">Python · Flask · Random Forest</div>
+   <a href="PASTE_PREDICTIVE_PROJECT_LINK" target="_blank">View on GitHub ↗</a>
+  </div>
+
+  <div class="project">
+   <div class="project-number">PROJECT 03</div>
+   <h3>LifeLine 360</h3>
+   <p>
+    A web application developed using Java and Spring Boot,
+    with MySQL database integration and backend functionality.
+   </p>
+   <div class="tech">Java · Spring Boot · MySQL</div>
+   <a href="PASTE_LIFELINE_PROJECT_LINK" target="_blank">View on GitHub ↗</a>
+  </div>
+
+ </div>
+</section>
+
+<div class="ai-section" id="ai">
+ <section>
+  <div class="section-label">04 / FUTURE TECHNOLOGY</div>
+  <h2 class="section-title">AI & Automation</h2>
+
+  <div class="ai-card">
+   <h3>Interested in building smarter digital solutions.</h3>
+   <p>
+    I am interested in exploring AI tools and automation
+    technologies to simplify repetitive tasks, support
+    business workflows and improve productivity.
+    My technical foundation in Python, Java and web
+    development motivates me to learn how AI services
+    and APIs can be integrated into useful applications.
+   </p>
+  </div>
+ </section>
+</div>
+
+<section id="education">
+ <div class="section-label">05 / EDUCATION</div>
+ <h2 class="section-title">Academic Background</h2>
+
+ <div class="education">
+  <h3>Bachelor of Engineering – Information Science and Engineering</h3>
+  <p>East Point College of Engineering</p>
+  <p>2022 – 2026 | CGPA: 8.7</p>
+ </div>
 </section>
 
 <section id="contact">
-  <h2>Contact Me</h2>
-  <p>GitHub: <a href="https://github.com/Varsha12-k">github.com/Varsha12-k</a></p>
-  <p>LinkedIn: <a href="https://linkedin.com/in/varsha-k12/">My LinkedIn Profile</a></p>
-  <p>Email: Add your professional email address</p>
+ <div class="section-label">06 / LET'S CONNECT</div>
+ <h2 class="section-title">Contact Me</h2>
+
+ <div class="contact-box">
+  <h3>Have an opportunity or project in mind?</h3>
+  <p>I would be happy to connect and discuss how I can contribute.</p>
+  <p>GitHub: <a href="https://github.com/Varsha12-k" target="_blank">View Profile ↗</a></p>
+  <p>LinkedIn: <a href="https://linkedin.com/in/varsha-k12/" target="_blank">Connect with me ↗</a></p>
+  <p>Email: <a href="mailto:YOUR_EMAIL">YOUR_EMAIL</a></p>
+ </div>
 </section>
 
+</main>
+
 <footer>
-  <p>© 2026 Varsha K | Personal Portfolio</p>
+ <p>Designed & developed by Varsha K | © 2026</p>
+ <p>Learning · Building · Growing</p>
 </footer>
 
 </body>
